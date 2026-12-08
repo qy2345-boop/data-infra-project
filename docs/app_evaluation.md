@@ -43,7 +43,7 @@ Pick your weakest answer. Change ONE thing, push, wait for the app to update (ab
 
 **Before:** Peer review: "it couldn't recognise 'morning', because there is no definition in the dataset." When I asked "When is the morning rush busiest?" before the change, the AI picked its own window (hours 6 to 11).
 
-**After:** ____
+**After:** "The morning rush is busiest at 8:00 AM, which averages 159,713.0 riders." The SQL now follows the rule and filters `ride_hour BETWEEN 6 AND 10` (asked on December 8, 2026, after the change was deployed).
 
 ## What leaves your control
 
