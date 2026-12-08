@@ -1,22 +1,28 @@
 # Lab 3 · Reflection and project dataset choice
 
-**Name:**
+**Name:** Qiaochu (Poppy) Yang
 **Due:** Sunday, November 15 at 11:59 PM
 
 Answer in a few sentences each. Specific beats long.
 
 **1. Your checks.** Which of your five checks would you be most worried to see fail, and what would go wrong downstream if it did?
 
+The **keys unique** check (one row per station × hour × payment method × fare class). The other failures are loud: a negative number or a stale date is easy to spot. Duplicate rows are silent: every total still looks reasonable, just too high. In our subway game the ridership drives how crowded a station feels at a given hour, so duplicates would make some stations look twice as packed as they really are, and nobody would notice by looking at the map.
+
 **2. Local vs. cloud.** Your data now lives in two places: `lab3.duckdb` in your Codespace and a table on MotherDuck. When would you want each one?
 
+**Local (`lab3.duckdb`)** is my workbench: I use it while exploring the API, trying cleaning steps or testing checks, where breaking a table costs nothing and nobody depends on it. **MotherDuck** is the shared, published version: only data that passed all checks goes there, so a teammate, a scheduled pipeline or the app can read the same validated table without my Codespace running.
+
 **3. The reading.** *Fundamentals of Data Engineering* Chapter 7 describes ingestion as more than "download the file": how often data arrives, whether you take a full copy or only what changed, and what happens when the source changes its format. Pick one of those and say how it applies to your API.
+
+**Full copy vs. only what changed.** The MTA hourly ridership dataset only grows: new hours are added and old hours rarely change. Rows for every station, payment method and fare class add up quickly (Manhattan alone is about 10,000 rows a day), so downloading everything on every run is slow and wasteful. An incremental load fits better: remember the newest `transit_timestamp` I already have and ask the API only for rows after it. The risk is that if the MTA revises past hours, an incremental load would miss the correction, so an occasional full refresh of recent weeks would be a sensible safety net.
 
 ---
 
 ## Project dataset choice
 
 **API name and link to its documentation:**
-* Name: MTA Subway Hourly Ridership: Beginning 2025 (NY Open Data, dataset ID 5wq4-mkjj). It provides subway ridership estimates on an hourly basis by subway station complex and class of fare payment. mta
+* Name: MTA Subway Hourly Ridership: Beginning 2025 (NY Open Data, dataset ID 5wq4-mkjj). It provides subway ridership estimates on an hourly basis by subway station complex and class of fare payment.
 * Documentation: https://data.ny.gov/d/5wq4-mkjj (dataset page); https://dev.socrata.com/docs/paging (Socrata SODA API docs)
 
 **The request URL you used** (no keys or tokens in it):

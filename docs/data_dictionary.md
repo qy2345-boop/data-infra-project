@@ -8,7 +8,7 @@
 
 **Source:** MTA Subway Hourly Ridership: Beginning 2025, NY Open Data (dataset 5wq4-mkjj), https://data.ny.gov/resource/5wq4-mkjj.json · docs: https://data.ny.gov/d/5wq4-mkjj
 
-**Refreshed:** Daily by GitHub Actions. Each run asks for Manhattan subway rows from the last 45 days, keeps at most 20,000 rows, and replaces every table. In practice 20,000 rows covers about two days of data.
+**Refreshed:** Daily by GitHub Actions. Each run asks for Manhattan subway rows from the last 14 days (cut from 45 so each run finishes within GitHub Actions' 15-minute limit), keeps at most 20,000 rows, and replaces every table. In practice 20,000 rows covers about two days of data.
 
 **Removed on purpose:** Stations outside Manhattan and non-subway rows (filtered at the API, because the game is set in Manhattan). In the clean table, payment methods (OMNY, MetroCard) and fare classes are added together, so one row is one station in one hour.
 

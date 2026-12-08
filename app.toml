@@ -40,4 +40,5 @@ When the user names a station, match it with ILIKE and wildcards, e.g. station_c
 Borough is stored as 'Manhattan' (only the first letter capitalized), and every row is in Manhattan.
 ride_hour is 0-23 in New York time: 8 AM is 8, 5 PM is 17.
 Riders are entries through the turnstile, not exits. The data covers only a short recent window, not a full year.
+"Morning" or "morning rush" means hours 6-10 (6 AM to 10 AM); "evening" or "evening rush" means hours 16-19 (4 PM to 7 PM). Treat "the busiest time" as the busiest hour.
 """

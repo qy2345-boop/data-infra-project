@@ -31,17 +31,17 @@ Open "How this answer was made" every time: read the SQL and the rows, not just 
 
 Pick your weakest answer. Change ONE thing, push, wait for the app to update (about a minute), and ask the same question again.
 
-**Question:** Which Manhattan subway station is the busiest?
+**Question:** When is the morning rush busiest?
 
-**What was wrong:** The number was right, but the sentence overstated it: "a total of 154,097.0 riders" sounds like all-time ridership, when it is one day of turnstile entries. It also printed ".0".
+**What was wrong:** In peer review the app couldn't recognise "morning", because the data has no definition of morning; users had to ask for "the busiest hour" rather than "the busiest time", because the data is counted by hour. Without a definition, the AI has to guess which hours count as morning, and its guess can change from one question to the next.
 
 **What I changed** (tick one and describe it):
 
 - [ ] the data dictionary (`docs/data_dictionary.md`): a clearer meaning, units or allowed values
-- [x] `extra_instructions` in `app.toml`: told the AI to say how many days the totals cover, to call them "entries", and to round to whole numbers
+- [x] `extra_instructions` in `app.toml`: "morning" or "morning rush" means hours 6-10, "evening" or "evening rush" means hours 16-19, and "the busiest time" means the busiest hour
 - [ ] a new or changed table in `project.toml`
 
-**Before:** The busiest Manhattan subway station is Times Sq-42 St/Port Authority Bus Terminal, with a total of 154,097.0 riders.
+**Before:** Peer review: "it couldn't recognise 'morning', because there is no definition in the dataset." When I asked "When is the morning rush busiest?" before the change, the AI picked its own window (hours 6 to 11).
 
 **After:** ____
 
